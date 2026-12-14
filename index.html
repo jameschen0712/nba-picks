@@ -54,7 +54,14 @@ ul.pts{margin:12px 0 0;padding-left:20px;color:#cfd3d6;line-height:1.6}
 .sc label{display:flex;align-items:center;gap:6px;font-size:15px}
 .sc input{width:4.5em;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center}
 .status{margin-top:8px;font-weight:700}
-.livebox{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed #2c3946}
+.livebox{padding-bottom:10px;margin-bottom:10px}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tms div{display:flex;justify-content:space-between;gap:10px;font-size:17px;padding:2px 0}.tms b{font-size:20px;font-variant-numeric:tabular-nums}.tms .ld span,.tms .ld b{color:var(--win)}
+.gs{text-align:center;border-left:1px solid var(--line);padding-left:8px;font-weight:700}.gs .on,.mid.on{color:var(--win)}
+.big{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}.big span{display:block;color:var(--mute)}.big b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}.mid{font-weight:700;font-size:15px}
+.ls{margin-top:12px;font-size:14px;text-align:center}.ls th,.ls td{text-align:center;padding:6px 4px}.ls td:first-child,.ls th:first-child{text-align:left}
+.cmp{margin-top:12px}.cmp div{display:grid;grid-template-columns:1fr 6em 1fr;text-align:center;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.cmp .ch{color:var(--mute);font-size:14px}
+.lp{margin-top:10px;font-size:14px;color:var(--ink);background:var(--panel);border-radius:8px;padding:8px 10px}
 @media(max-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="today" data-view>
@@ -113,7 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </main>
 <script>
 {
-const D={"zhMap":{"Atlanta Hawks":"老鷹","Boston Celtics":"塞爾提克","Brooklyn Nets":"籃網","Charlotte Hornets":"黃蜂","Chicago Bulls":"公牛","Cleveland Cavaliers":"騎士","Dallas Mavericks":"獨行俠","Denver Nuggets":"金塊","Detroit Pistons":"活塞","Golden State Warriors":"勇士","Houston Rockets":"火箭","Indiana Pacers":"溜馬","LA Clippers":"快艇","Los Angeles Lakers":"湖人","Memphis Grizzlies":"灰熊","Miami Heat":"熱火","Milwaukee Bucks":"公鹿","Minnesota Timberwolves":"灰狼","New Orleans Pelicans":"鵜鶘","New York Knicks":"尼克","Oklahoma City Thunder":"雷霆","Orlando Magic":"魔術","Philadelphia 76ers":"76人","Phoenix Suns":"太陽","Portland Trail Blazers":"拓荒者","Sacramento Kings":"國王","San Antonio Spurs":"馬刺","Toronto Raptors":"暴龍","Utah Jazz":"爵士","Washington Wizards":"巫師"},"today":{"date":"2026-12-14","usDates":["2026-12-13"],"picks":[{"game":"快艇 @ 馬刺","time":"08:00","date":"2026-12-14","pick":"馬刺 -6.5","p":0.5047968654147251,"odds":1.75,"ev":-0.116605485524231,"opts":[{"label":"馬刺 -6.5","p":0.5047968654147251,"on":true},{"label":"快艇 +6.5","p":0.4952031345852749,"on":false},{"label":"大分 221.5","p":0.49999985009951,"on":false},{"label":"小分 221.5","p":0.50000014990049,"on":false}],"bullets":["馬刺 缺 Harper、Wembanyama，陣容異動讓快艇多 5.2 分","主攻對決：馬刺 Stephon Castle（17.5 分，第二得分點）vs 快艇 Darius Garland（19.8 分，第二得分點）","快艇禁區打不進去：快艇禁區得分第 26、馬刺禁區失分第 7 少（Julian Champagnie 護框）","馬刺禁區佔優：場均禁區 49.9 分（第 7），快艇禁區失分第 2 多；內線 Keldon Johnson、Luke Kornet","近 10 場：馬刺 7勝3敗（+7.7）、快艇 1勝9敗（-6.2）"],"fairLine":"馬刺讓 8","mktLine":"馬刺讓 6.5","fairTotal":220,"mktTotal":221.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910102","eid":"401910102","usDate":"2026-12-13","kind":"spread","side":"home","line":-6.5,"homeZh":"馬刺","awayZh":"快艇"},{"game":"鵜鶘 @ 國王","time":"10:00","date":"2026-12-14","pick":"鵜鶘 -4.5","p":0.5027772769423005,"odds":1.75,"ev":-0.12013976535097415,"opts":[{"label":"國王 +4.5","p":0.49722272305769954,"on":false},{"label":"鵜鶘 -4.5","p":0.5027772769423005,"on":true},{"label":"大分 230.5","p":0.49999985009951,"on":false},{"label":"小分 230.5","p":0.50000014990049,"on":false}],"bullets":["國王 Murray 出賽成疑；Zach LaVine 回歸｜鵜鶘 Michael Porter Jr. 從籃網加入，陣容異動讓鵜鶘多 1.2 分","主攻對決：國王 Darius Acuff Jr.（25.1 分，主要持球進攻點）vs 鵜鶘 Zion Williamson（23.1 分，第二得分點）","鵜鶘禁區佔優：場均禁區 53.5 分（第 1），國王禁區失分第 5 多；內線 Zion Williamson、Jeremiah Fears","鵜鶘會站上罰球線：罰球造成率第 1（Zion Williamson），國王犯規送罰第 6 多","近 10 場：國王 2勝8敗（-10.8）、鵜鶘 2勝8敗（-5.2）"],"fairLine":"鵜鶘讓 5.5","mktLine":"鵜鶘讓 4.5","fairTotal":232,"mktTotal":230.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910103","eid":"401910103","usDate":"2026-12-13","kind":"spread","side":"away","line":4.5,"homeZh":"國王","awayZh":"鵜鶘"}],"others":[],"linesNote":"盤口採國際盤、賠率以 1.75 計","dataAsOf":"2026-12-12"},"reviews":[],"rows":[],"curve":[],"start":"2026-12-14","updated":"2026-12-14T02:42:52.615Z","cal":{"spread":{"sigma":13.25,"k":0.1,"restPts":2.25},"total":{"sigma":17.84,"k":0},"fittedOn":"2022-23 ~ 2025-26 例行賽 4230 場"}};const LIVE=true;
+const D={"zhMap":{"Atlanta Hawks":"老鷹","Boston Celtics":"塞爾提克","Brooklyn Nets":"籃網","Charlotte Hornets":"黃蜂","Chicago Bulls":"公牛","Cleveland Cavaliers":"騎士","Dallas Mavericks":"獨行俠","Denver Nuggets":"金塊","Detroit Pistons":"活塞","Golden State Warriors":"勇士","Houston Rockets":"火箭","Indiana Pacers":"溜馬","LA Clippers":"快艇","Los Angeles Lakers":"湖人","Memphis Grizzlies":"灰熊","Miami Heat":"熱火","Milwaukee Bucks":"公鹿","Minnesota Timberwolves":"灰狼","New Orleans Pelicans":"鵜鶘","New York Knicks":"尼克","Oklahoma City Thunder":"雷霆","Orlando Magic":"魔術","Philadelphia 76ers":"76人","Phoenix Suns":"太陽","Portland Trail Blazers":"拓荒者","Sacramento Kings":"國王","San Antonio Spurs":"馬刺","Toronto Raptors":"暴龍","Utah Jazz":"爵士","Washington Wizards":"巫師"},"today":{"date":"2026-12-14","usDates":["2026-12-13"],"picks":[{"game":"快艇 @ 馬刺","time":"08:00","date":"2026-12-14","pick":"馬刺 -6.5","p":0.5047968654147251,"odds":1.75,"ev":-0.116605485524231,"opts":[{"label":"馬刺 -6.5","p":0.5047968654147251,"on":true},{"label":"快艇 +6.5","p":0.4952031345852749,"on":false},{"label":"大分 221.5","p":0.49999985009951,"on":false},{"label":"小分 221.5","p":0.50000014990049,"on":false}],"bullets":["馬刺 缺 Harper、Wembanyama，陣容異動讓快艇多 5.2 分","主攻對決：馬刺 Stephon Castle（17.5 分，第二得分點）vs 快艇 Darius Garland（19.8 分，第二得分點）","快艇禁區打不進去：快艇禁區得分第 26、馬刺禁區失分第 7 少（Julian Champagnie 護框）","馬刺禁區佔優：場均禁區 49.9 分（第 7），快艇禁區失分第 2 多；內線 Keldon Johnson、Luke Kornet","近 10 場：馬刺 7勝3敗（+7.7）、快艇 1勝9敗（-6.2）"],"fairLine":"馬刺讓 8","mktLine":"馬刺讓 6.5","fairTotal":220,"mktTotal":221.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910102","eid":"401910102","usDate":"2026-12-13","kind":"spread","side":"home","line":-6.5,"homeZh":"馬刺","awayZh":"快艇"},{"game":"鵜鶘 @ 國王","time":"10:00","date":"2026-12-14","pick":"鵜鶘 -4.5","p":0.5027772769423005,"odds":1.75,"ev":-0.12013976535097415,"opts":[{"label":"國王 +4.5","p":0.49722272305769954,"on":false},{"label":"鵜鶘 -4.5","p":0.5027772769423005,"on":true},{"label":"大分 230.5","p":0.49999985009951,"on":false},{"label":"小分 230.5","p":0.50000014990049,"on":false}],"bullets":["國王 Murray 出賽成疑；Zach LaVine 回歸｜鵜鶘 Michael Porter Jr. 從籃網加入，陣容異動讓鵜鶘多 1.2 分","主攻對決：國王 Darius Acuff Jr.（25.1 分，主要持球進攻點）vs 鵜鶘 Zion Williamson（23.1 分，第二得分點）","鵜鶘禁區佔優：場均禁區 53.5 分（第 1），國王禁區失分第 5 多；內線 Zion Williamson、Jeremiah Fears","鵜鶘會站上罰球線：罰球造成率第 1（Zion Williamson），國王犯規送罰第 6 多","近 10 場：國王 2勝8敗（-10.8）、鵜鶘 2勝8敗（-5.2）"],"fairLine":"鵜鶘讓 5.5","mktLine":"鵜鶘讓 4.5","fairTotal":232,"mktTotal":230.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910103","eid":"401910103","usDate":"2026-12-13","kind":"spread","side":"away","line":4.5,"homeZh":"國王","awayZh":"鵜鶘"}],"others":[],"linesNote":"盤口採國際盤、賠率以 1.75 計","dataAsOf":"2026-12-12"},"reviews":[],"rows":[],"curve":[],"start":"2026-12-14","updated":"2026-12-14T02:48:37.136Z","cal":{"spread":{"sigma":13.25,"k":0.1,"restPts":2.25},"total":{"sigma":17.84,"k":0},"fittedOn":"2022-23 ~ 2025-26 例行賽 4230 場"}};const LIVE=true;
 const pct=x=>(x*100).toFixed(1)+'%',sg=(x,d=2)=>(x>0?'+':'')+Number(x).toFixed(d);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R={win:'中',lose:'沒中',push:'走盤'};
@@ -139,9 +146,9 @@ else{
  <div class="row"><span class="badge">${esc(p.pick)}</span><span class="prob">${pct(p.p)}</span><span class="mute small">可信勝率</span>${p.result?`<span class="res ${p.result}">${R[p.result]}</span><span class="mute">${esc(p.score||'')}</span>`:''}</div>
  <div class="opts">${p.opts.map(o=>`<div class="opt${o.on?' on':''}">${esc(o.label)}<b>${pct(o.p)}</b></div>`).join('')}</div>
  <ul class="pts">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
- ${p.kind&&!p.result?`<div class="live">${LIVE?`<div class="livebox" data-live="${i}"></div>`:''}<div class="live-top"><b>${LIVE?'手動試算':'邊看邊算'}</b>${p.espn?`<a class="btn" href="${esc(p.espn)}" target="_blank" rel="noopener">看即時比分</a>`:''}</div>
+ ${p.kind&&!p.result?`<div class="live">${LIVE?`<div class="livebox" data-live="${i}"><div class="mute">讀取即時比分中…</div></div>${p.espn?`<a class="small" style="color:var(--gold)" href="${esc(p.espn)}" target="_blank" rel="noopener">ESPN 逐球直播 ↗</a>`:''}`:''}<div class="manual" ${LIVE?'hidden':''}><div class="live-top"><b>${LIVE?'即時比分暫時抓不到，可以手動試算':'邊看邊算'}</b>${!LIVE&&p.espn?`<a class="btn" href="${esc(p.espn)}" target="_blank" rel="noopener">看即時比分</a>`:''}</div>
  <div class="sc" data-i="${i}"><label>${esc(p.awayZh)} <input type="number" inputmode="numeric" min="0" max="250" data-t="a" aria-label="${esc(p.awayZh)} 目前得分"></label><span class="mute">:</span><label><input type="number" inputmode="numeric" min="0" max="250" data-t="h" aria-label="${esc(p.homeZh)} 目前得分"> ${esc(p.homeZh)}</label></div>
- <div class="status mute" data-s="${i}">輸入目前比分，看「${esc(p.pick)}」現在有沒有過盤</div></div>`:''}
+ <div class="status mute" data-s="${i}">輸入目前比分，看「${esc(p.pick)}」現在有沒有過盤</div></div></div>`:''}
  <div class="fair">合理盤：<b>${esc(p.fairLine)}</b>（盤口 ${esc(p.mktLine)}）　合理總分：<b>${esc(p.fairTotal)}</b>（盤口 ${esc(p.mktTotal)}）</div></div>`).join('');
  const calc=i=>{const p=T.picks[i],box=document.querySelector(`.sc[data-i="${i}"]`),out=document.querySelector(`[data-s="${i}"]`);if(!box||!out)return;
   const a=parseFloat(box.querySelector('[data-t=a]').value),h=parseFloat(box.querySelector('[data-t=h]').value);
@@ -154,19 +161,48 @@ else{
 // 即時比分（GitHub Pages 版）
 if(LIVE&&T){
  const board=document.getElementById('board'),upd=document.getElementById('liveUpd');
- const byId=new Map();
- const stTxt=e=>{const t=e.status.type;return t.state==='pre'?'未開賽 '+new Date(e.date).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}):t.state==='post'?'終場'+(/OT/.test(t.shortDetail)?'（延長）':''):t.shortDetail.replace(/(\d)(st|nd|rd|th)/,'第$1節').replace(' - ',' ').replace('Halftime','中場休息').replace('End of','').replace(/OT/,'延長')};
- const teams=e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway==='home'),a=c.find(x=>x.homeAway==='away');return{h,a}};
- const tick=async()=>{let live=false;
-  for(const d of T.usDates){try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+d.replace(/-/g,''));const j=await r.json();for(const e of j.events)byId.set(String(e.id),e)}catch(err){upd.textContent='暫時抓不到比分，稍後自動重試'}}
-  const evs=[...byId.values()].filter(e=>T.usDates.some(d=>true));
+ const byId=new Map(),sum=new Map();
+ const zhn=t=>D.zhMap[t.team.displayName]||t.team.shortDisplayName||t.team.abbreviation;
+ const clock=c=>c.includes(':')?c.padStart(5,'0'):'00:'+String(Math.floor(parseFloat(c)||0)).padStart(2,'0');
+ const stTxt=e=>{const s=e.status,t=s.type,q=s.period<=4?'第 '+s.period+' 節':s.period===5?'延長':'第 '+(s.period-4)+' 次延長';
+  if(t.state==='pre')return '未開賽 '+new Date(e.date).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false});
+  if(t.state==='post')return '完賽'+(s.period>4?'（延長）':'');
+  if(t.name==='STATUS_HALFTIME')return '中場休息';
+  if(t.name==='STATUS_END_PERIOD')return q+'結束';
+  return q+' '+clock(s.displayClock||'')};
+ const teams=e=>{const c=e.competitions[0].competitors;return{h:c.find(x=>x.homeAway==='home'),a:c.find(x=>x.homeAway==='away')}};
+ const st=(m,n)=>{const x=(m||[]).find(s=>s.name===n);return x?x.displayValue:'—'};
+ const split=v=>String(v).split('-').map(Number);
+ const two=m=>{const [fm,fa]=split(st(m,'fieldGoalsMade-fieldGoalsAttempted')),[tm,ta]=split(st(m,'threePointFieldGoalsMade-threePointFieldGoalsAttempted'));if(!(fa>=0&&ta>=0))return '—';const a=fa-ta,mm=fm-tm;return mm+'/'+a+' '+(a?Math.round(mm/a*100):0)+'%'};
+ const pctv=(m,n,p)=>{const v=st(m,n);return v==='—'?v:v.replace('-','/')+' '+st(m,p)+'%'};
+ const detail=(p,e)=>{const{h,a}=teams(e),S=sum.get(String(e.id));
+  const lsA=(a.linescores||[]).map(l=>l.value),lsH=(h.linescores||[]).map(l=>l.value),n=Math.max(lsA.length,lsH.length,4);
+  const hd=Array.from({length:n},(_,k)=>k<4?k+1:(k===4?'OT':'OT'+(k-3)));
+  let html=`<table class="ls"><thead><tr><th></th>${hd.map(x=>`<th>${x}</th>`).join('')}<th>總分</th></tr></thead><tbody>
+   <tr><td>${esc(p.awayZh)}</td>${hd.map((_,k)=>`<td>${lsA[k]??''}</td>`).join('')}<td><b>${esc(a.score)}</b></td></tr>
+   <tr><td>${esc(p.homeZh)}</td>${hd.map((_,k)=>`<td>${lsH[k]??''}</td>`).join('')}<td><b>${esc(h.score)}</b></td></tr></tbody></table>
+   <div class="mute small">加總 ${(+a.score)+(+h.score)}　分差 ${Math.abs(a.score-h.score)}</div>`;
+  if(S&&S.boxscore&&S.boxscore.teams){const bt=S.boxscore.teams,ta=bt.find(t=>t.homeAway==='away')||bt[0],th=bt.find(t=>t.homeAway==='home')||bt[1],ma=ta.statistics,mh=th.statistics;
+   const rows=[['兩分球',two(ma),two(mh)],['三分球',pctv(ma,'threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct'),pctv(mh,'threePointFieldGoalsMade-threePointFieldGoalsAttempted','threePointFieldGoalPct')],['罰球',pctv(ma,'freeThrowsMade-freeThrowsAttempted','freeThrowPct'),pctv(mh,'freeThrowsMade-freeThrowsAttempted','freeThrowPct')],['籃板',st(ma,'totalRebounds'),st(mh,'totalRebounds')],['進攻籃板',st(ma,'offensiveRebounds'),st(mh,'offensiveRebounds')],['防守籃板',st(ma,'defensiveRebounds'),st(mh,'defensiveRebounds')],['失誤',st(ma,'totalTurnovers'),st(mh,'totalTurnovers')],['助攻',st(ma,'assists'),st(mh,'assists')]];
+   html+=`<div class="cmp"><div class="ch"><span>${esc(p.awayZh)}</span><span></span><span>${esc(p.homeZh)}</span></div>${rows.map(r=>`<div><b>${esc(r[1])}</b><span class="mute">${r[0]}</span><b>${esc(r[2])}</b></div>`).join('')}</div>`;
+   const pl=(S.plays||[]).slice(-1)[0];if(pl&&e.status.type.state==='in')html+=`<div class="lp">最新：${esc(pl.clock?.displayValue||'')} ${esc(pl.text||'')}</div>`}
+  const pr=e.competitions[0].situation?.lastPlay?.probability;if(pr&&e.status.type.state==='in')html+=`<div class="mute small" style="margin-top:6px">ESPN 即時勝率：${esc(p.awayZh)} ${Math.round(pr.awayWinPercentage*100)}%｜${esc(p.homeZh)} ${Math.round(pr.homeWinPercentage*100)}%</div>`;
+  return html};
+ const tick=async()=>{let live=false,ok=true;
+  for(const d of T.usDates){try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+d.replace(/-/g,''));const j=await r.json();for(const e of j.events)byId.set(String(e.id),e)}catch(err){ok=false}}
+  for(const p of T.picks){const e=byId.get(String(p.eid));if(e&&e.status.type.state!=='pre'){try{sum.set(String(e.id),await (await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+e.id)).json())}catch(err){}}}
+  if(!ok&&!byId.size){upd.textContent='暫時抓不到比分，稍後自動重試';for(const m of document.querySelectorAll('.manual'))m.hidden=false;for(const b of document.querySelectorAll('.livebox'))if(!b.querySelector('.live-top'))b.innerHTML='<div class="mute">暫時抓不到即時比分，請用下方手動試算或點 ESPN 連結</div>'}
+  const evs=[...byId.values()].sort((x,y)=>(x.status.type.state==='post')-(y.status.type.state==='post')||new Date(x.date)-new Date(y.date));
   board.innerHTML=evs.map(e=>{const{h,a}=teams(e),s=e.status.type.state;if(s==='in')live=true;const pk=T.picks.find(p=>p.eid===String(e.id));
-   return `<div class="orow"><span>${esc(D.zhMap[a.team.displayName]||a.team.abbreviation)} <b style="color:var(--ink)">${s==='pre'?'':esc(a.score)}</b> : <b style="color:var(--ink)">${s==='pre'?'':esc(h.score)}</b> ${esc(D.zhMap[h.team.displayName]||h.team.abbreviation)}${pk?' <span style="color:var(--gold)">★推薦</span>':''}</span><span class="${s==='in'?'win':''}">${esc(stTxt(e))}</span></div>`}).join('')||'<p class="mute">今天沒有比賽資料</p>';
+   const lead=s==='pre'?0:Math.sign(a.score-h.score);let tag='';
+   if(pk&&s!=='pre'){const c=cover(pk,+a.score,+h.score);tag=`<div class="${c.d>0?'win':c.d<0?'lose':'mute'} small">★ ${esc(pk.pick)}：${s==='post'?(c.d>0?'過盤':c.d<0?'沒過':'走盤'):(c.d>0?'暫時過盤 +'+c.d:c.d<0?'差 '+(-c.d):'線上')}</div>`}else if(pk)tag=`<div class="small" style="color:var(--gold)">★ 推薦 ${esc(pk.pick)}</div>`;
+   return `<div class="gm"><div class="tms"><div class="${lead>0?'ld':''}"><span>${esc(zhn(a))}</span><b>${s==='pre'?'':esc(a.score)}</b></div><div class="${lead<0?'ld':''}"><span>${esc(zhn(h))}</span><b>${s==='pre'?'':esc(h.score)}</b></div></div><div class="gs"><div class="${s==='in'?'on':''}">${esc(stTxt(e))}</div>${tag}</div></div>`}).join('')||'<p class="mute">今天沒有比賽資料</p>';
   T.picks.forEach((p,i)=>{const el=document.querySelector(`[data-live="${i}"]`),e=byId.get(String(p.eid));if(!el||!e)return;const{h,a}=teams(e),s=e.status.type.state;
-   if(s==='pre'){el.innerHTML=`<div class="mute">${esc(stTxt(e))}，開打後這裡會自動更新比分與過盤狀態</div>`;return}
+   if(s==='pre'){el.innerHTML=`<div class="mute">${esc(stTxt(e))}，開打後這裡會自動更新比分、每節比分與雙方數據</div>`;return}
    const c=cover(p,+a.score,+h.score);
-   el.innerHTML=`<div class="live-top"><b style="font-size:20px">${esc(p.awayZh)} ${esc(a.score)} : ${esc(h.score)} ${esc(p.homeZh)}</b><span class="${s==='in'?'win':'mute'}">${esc(stTxt(e))}</span></div><div class="status ${c.d>0?'win':c.d<0?'lose':''}">${s==='post'?(c.d>0?'✔ 過盤（待系統結算確認）':c.d<0?'✘ 沒過（待系統結算確認）':'走盤'):''} ${esc(c.txt)}</div>`});
-  upd.textContent='更新於 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+(live?'，比賽進行中每 20 秒自動更新':'');
+   el.innerHTML=`<div class="big"><div><span>${esc(p.awayZh)}</span><b>${esc(a.score)}</b></div><div class="mid ${s==='in'?'on':''}">${esc(stTxt(e))}</div><div><span>${esc(p.homeZh)}</span><b>${esc(h.score)}</b></div></div>
+   <div class="status ${c.d>0?'win':c.d<0?'lose':''}">${s==='post'?(c.d>0?'✔ 過盤（待系統結算確認）':c.d<0?'✘ 沒過（待系統結算確認）':'走盤'):''} ${esc(c.txt)}</div>${detail(p,e)}`});
+  upd.textContent='更新於 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+(live?'，比賽中每 20 秒自動更新':'');
   clearTimeout(window._lt);window._lt=setTimeout(tick,live?20000:120000)};
  tick();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
