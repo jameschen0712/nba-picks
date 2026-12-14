@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA 運彩分析</title>
+<meta name="claude:search" content="NBA 運彩分析網站，提供每日讓分與大小分推薦、賽前勝率與球員打法分析，比賽後逐場檢討預測誤差，並公開完整戰績紀錄與累積損益。分成今日推薦、每日檢討、戰績紀錄、方法說明四個分頁，深色運動數據看板風格，類似運彩分析或投注建議網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1419;--panel:#182028;--deep:#0b1015;--line:#263240;--ink:#e8e6e1;--mute:#9aa3ab;--gold:#c9a24a;--win:#3fb96f;--lose:#ff7b72}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:0 18px 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:18px;margin:0 0 8px}.mute{color:var(--mute)}.win{color:var(--win)}.lose{color:var(--lose)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:linear-gradient(180deg,#151d26,#0f1419);border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:0 auto;padding:28px 18px 0}
+.eye{color:var(--gold);font-size:14px;letter-spacing:.12em}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:6px 0 6px;font-weight:900}
+.lead{font-size:17px;max-width:70ch;margin:0 0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 12px}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;font-weight:700;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+nav a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+</style>
+<header><div class="top">
+<div class="eye">NBA 運彩分析 · 讓分 / 大小分</div>
+<h1>每晚推薦，打完就結算</h1>
+<p class="lead" id="lead"></p></div>
+<nav id="nav"><a href="#today">今日推薦</a><a href="#review">每日檢討</a><a href="#record">戰績紀錄</a><a href="#method">方法說明</a></nav>
+</header>
+<main>
+
+<style>
+.pick-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.game{font-size:21px;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.badge{background:var(--gold);color:#111;font-weight:900;font-size:24px;padding:4px 14px;border-radius:10px}
+.prob{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.res{font-weight:900;padding:4px 12px;border-radius:8px;font-size:18px}
+.res.win{background:#1f6f43;color:#e8ffe9}.res.lose{background:#7a2b2b;color:#ffe8e6}.res.push{background:#555;color:#eee}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.opt{background:var(--deep);border-radius:8px;padding:8px;text-align:center;font-size:14px;color:var(--mute)}
+.opt b{display:block;font-size:18px;color:var(--ink)}.opt.on{outline:2px solid var(--gold)}.opt.on b{color:var(--gold)}
+ul.pts{margin:12px 0 0;padding-left:20px;color:#cfd3d6;line-height:1.6}
+.fair{margin-top:10px;font-size:15px;color:var(--mute);border-top:1px dashed #2c3946;padding-top:10px}.fair b{color:var(--ink)}
+.orow{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mute);padding:7px 0;border-bottom:1px solid var(--line)}
+.orow span:last-child{text-align:right}
+.live{margin-top:12px;background:var(--deep);border-radius:12px;padding:12px 14px}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;background:var(--gold);color:#111;font-weight:700;text-decoration:none}
+.btn:focus-visible,.sc input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sc label{display:flex;align-items:center;gap:6px;font-size:15px}
+.sc input{width:4.5em;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center}
+.status{margin-top:8px;font-weight:700}
+.livebox{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed #2c3946}
+@media(max-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="today" data-view>
+<div class="card" style="background:#2a2414;border-color:#5a4a20"><p style="margin:0" id="todayNote"></p></div>
+<div class="card" id="boardCard"><div class="live-top"><h2 style="margin:0">即時比分</h2><span class="mute small" id="liveUpd">讀取中…</span></div><div id="board"></div></div>
+<div id="picks"></div>
+<div class="card" id="othersCard" hidden><h3>其他場次（未入選）</h3><div id="others"></div></div>
+</section>
+
+<style>.day h2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.rv{padding:12px 0;border-bottom:1px solid var(--line)}.rv:last-child{border:0}.rv-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.parts div{background:var(--deep);border-radius:8px;padding:6px;text-align:center;font-size:13px;color:var(--mute)}.parts b{display:block;color:var(--ink);font-size:15px}@media(max-width:560px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section id="review" data-view hidden>
+<div class="card"><p class="mute small" style="margin:0">比賽打完後每小時結算輸贏；晚上 10 點再用完整比分資料拆解誤差：<b style="color:var(--ink)">陣容意外</b>（實際上場名單和賽前預估不同）、<b style="color:var(--ink)">三分手感</b>（三分命中率偏離本季平均）、<b style="color:var(--ink)">節奏</b>（回合數偏離預估）、<b style="color:var(--ink)">模型評價</b>（其餘部分）。累積 30 場以上、偏差有統計意義才調整模型。</p></div>
+<div id="reviews"></div>
+</section>
+
+<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.kpi{background:var(--deep);border-radius:12px;padding:14px}.kpi span{display:block;color:var(--mute);font-size:14px}.kpi b{font-size:clamp(20px,5vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
+#chart{width:100%;height:240px;display:block}#chart text{fill:var(--mute);font-size:12px}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.bar{height:12px;background:var(--deep);border-radius:6px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:6px}.bar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--deep);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:400;font-size:14px}td.n{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}</style>
+<section id="record" data-view hidden>
+<div class="card"><p class="mute small" style="margin:0">每天的推薦在開賽前上傳 GitHub，有時間戳記；輸贏都記錄，不刪除。正式戰績自 2026/12/14 起算，賠率一律以 1.75 計（打平需要約 57.1% 命中率）。第一天（12/14）的推薦是在開賽前於對話中提出，上傳 GitHub 的時間晚於第一場開賽；12/15 起每天都在開賽前上傳。</p></div>
+<div class="card"><div class="kpis" id="kpis"></div></div>
+<div class="card"><h2>累積損益（每場 1 注）</h2><svg id="chart" role="img" aria-label="累積損益走勢"></svg><p class="mute small" id="chartNote" style="margin:8px 0 0"></p></div>
+<div class="card"><h2>預估準不準：賽前勝率 vs 實際命中</h2><p class="mute small" style="margin-top:-4px">金色長條是實際命中率，白線是賽前預估；兩者越接近，代表勝率估得越準。</p><div class="bars" id="calib"></div></div>
+<div class="card"><h2>分類與每月</h2><div class="bars" id="split"></div></div>
+<div class="card"><h2>全部推薦明細</h2>
+<div class="tabs" id="tabs"><button data-f="all" aria-pressed="true">全部</button><button data-f="win">中</button><button data-f="lose">沒中</button><button data-f="讓分">讓分</button><button data-f="大小分">大小分</button></div>
+<table class="stack"><thead><tr><th>日期</th><th>比賽</th><th>推薦</th><th>賽前勝率</th><th>結果</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" id="empty" hidden>還沒有結算的紀錄，比賽打完後會出現在這裡。</p></div>
+</section>
+
+<style>.steps{display:grid;gap:10px;counter-reset:s}.steps div{background:var(--deep);border-radius:12px;padding:14px 16px}.steps b{display:block;margin-bottom:2px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.facts div{background:var(--deep);border-radius:12px;padding:14px}.facts b{display:block;font-size:24px;font-weight:900}</style>
+<section id="method" data-view hidden>
+<div class="card"><h2>一天的流程（台北時間）</h2><div class="steps">
+<div><b>21:47 推薦</b>更新近五季比分與球員數據，查隔天每場的國際盤、傷兵、交易與復出消息，預測比分，挑出勝率最高的 3 場，開賽前上傳 GitHub。</div>
+<div><b>08:47–14:47 每小時結算</b>比賽打完就查終場比分，判定中或沒中，更新戰績。</div>
+<div><b>隔天 21:47 檢討</b>用完整比分資料拆解每場誤差來源，累積到足夠樣本才調整模型。</div></div></div>
+<div class="card"><h2>怎麼預測</h2>
+<ul class="pts">
+<li><b>球員攻守影響力</b>：每位球員一個進攻值、一個防守值，以 Basketball-Reference 的 OBPM/DBPM 當起點，再用近五季約 7,000 場、14.8 萬筆球員逐場數據校正，越近期的比賽權重越高。</li>
+<li><b>陣容</b>：依近期上場時間估計每人出賽分鐘，傷兵直接移除、出賽成疑算一半、新加入與復出球員加回。</li>
+<li><b>比賽節奏、主場、背靠背</b>：決定預測總分與分差。</li>
+<li><b>打法對位</b>：比較雙方在外線、禁區、籃板、失誤、罰球、快攻的聯盟排名，找出哪一邊佔優。</li>
+<li><b>可信勝率</b>：盤口通常比任何單一模型都準，所以勝率用 2022-23～2025-26 例行賽 4,230 場盤口逐日回測校正，模型與盤口的差距只採計一部分。</li></ul></div>
+<div class="card"><h2>回測結果（誠實版）</h2><div class="facts">
+<div><span class="mute small">預測分差誤差</span><b>10.55 分</b><span class="mute small">收盤盤口 10.37 分</span></div>
+<div><span class="mute small">休息多 2 天以上的一方過盤</span><b>約 58%</b><span class="mute small">五季每季 56–63%</span></div>
+<div><span class="mute small">大小分</span><b>無穩定優勢</b><span class="mute small">總分勝率多半接近 50%</span></div>
+<div><span class="mute small">打平所需命中率</span><b>約 57.1%</b><span class="mute small">以運彩賠率 1.75 計</span></div></div>
+<p class="mute small" style="margin:12px 0 0">大多數場次的可信勝率在 50–53%，期望值是負的；只有休息差 2 天以上，或盤口與合理盤差 5 分以上的場次，比較有參考價值。這是分析工具，不保證獲利，請量力而為。</p></div>
+<div class="card"><h2>資料來源</h2><p class="mute small" style="margin:0">ESPN 比分與球員逐場數據（sportsdataverse）、Basketball-Reference 球員進階數據、歷年讓分與大小分盤口資料庫；當日盤口、傷兵與交易消息查自公開新聞與盤口文章。</p></div>
+</section>
+<p class="mute small" id="upd" style="margin-top:18px"></p>
+</main>
+<script>
+{
+const D={"zhMap":{"Atlanta Hawks":"老鷹","Boston Celtics":"塞爾提克","Brooklyn Nets":"籃網","Charlotte Hornets":"黃蜂","Chicago Bulls":"公牛","Cleveland Cavaliers":"騎士","Dallas Mavericks":"獨行俠","Denver Nuggets":"金塊","Detroit Pistons":"活塞","Golden State Warriors":"勇士","Houston Rockets":"火箭","Indiana Pacers":"溜馬","LA Clippers":"快艇","Los Angeles Lakers":"湖人","Memphis Grizzlies":"灰熊","Miami Heat":"熱火","Milwaukee Bucks":"公鹿","Minnesota Timberwolves":"灰狼","New Orleans Pelicans":"鵜鶘","New York Knicks":"尼克","Oklahoma City Thunder":"雷霆","Orlando Magic":"魔術","Philadelphia 76ers":"76人","Phoenix Suns":"太陽","Portland Trail Blazers":"拓荒者","Sacramento Kings":"國王","San Antonio Spurs":"馬刺","Toronto Raptors":"暴龍","Utah Jazz":"爵士","Washington Wizards":"巫師"},"today":{"date":"2026-12-14","usDates":["2026-12-13"],"picks":[{"game":"快艇 @ 馬刺","time":"08:00","date":"2026-12-14","pick":"馬刺 -6.5","p":0.5047968654147251,"odds":1.75,"ev":-0.116605485524231,"opts":[{"label":"馬刺 -6.5","p":0.5047968654147251,"on":true},{"label":"快艇 +6.5","p":0.4952031345852749,"on":false},{"label":"大分 221.5","p":0.49999985009951,"on":false},{"label":"小分 221.5","p":0.50000014990049,"on":false}],"bullets":["馬刺 缺 Harper、Wembanyama，陣容異動讓快艇多 5.2 分","主攻對決：馬刺 Stephon Castle（17.5 分，第二得分點）vs 快艇 Darius Garland（19.8 分，第二得分點）","快艇禁區打不進去：快艇禁區得分第 26、馬刺禁區失分第 7 少（Julian Champagnie 護框）","馬刺禁區佔優：場均禁區 49.9 分（第 7），快艇禁區失分第 2 多；內線 Keldon Johnson、Luke Kornet","近 10 場：馬刺 7勝3敗（+7.7）、快艇 1勝9敗（-6.2）"],"fairLine":"馬刺讓 8","mktLine":"馬刺讓 6.5","fairTotal":220,"mktTotal":221.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910102","eid":"401910102","usDate":"2026-12-13","kind":"spread","side":"home","line":-6.5,"homeZh":"馬刺","awayZh":"快艇"},{"game":"鵜鶘 @ 國王","time":"10:00","date":"2026-12-14","pick":"鵜鶘 -4.5","p":0.5027772769423005,"odds":1.75,"ev":-0.12013976535097415,"opts":[{"label":"國王 +4.5","p":0.49722272305769954,"on":false},{"label":"鵜鶘 -4.5","p":0.5027772769423005,"on":true},{"label":"大分 230.5","p":0.49999985009951,"on":false},{"label":"小分 230.5","p":0.50000014990049,"on":false}],"bullets":["國王 Murray 出賽成疑；Zach LaVine 回歸｜鵜鶘 Michael Porter Jr. 從籃網加入，陣容異動讓鵜鶘多 1.2 分","主攻對決：國王 Darius Acuff Jr.（25.1 分，主要持球進攻點）vs 鵜鶘 Zion Williamson（23.1 分，第二得分點）","鵜鶘禁區佔優：場均禁區 53.5 分（第 1），國王禁區失分第 5 多；內線 Zion Williamson、Jeremiah Fears","鵜鶘會站上罰球線：罰球造成率第 1（Zion Williamson），國王犯規送罰第 6 多","近 10 場：國王 2勝8敗（-10.8）、鵜鶘 2勝8敗（-5.2）"],"fairLine":"鵜鶘讓 5.5","mktLine":"鵜鶘讓 4.5","fairTotal":232,"mktTotal":230.5,"result":null,"score":null,"espn":"https://www.espn.com/nba/game/_/gameId/401910103","eid":"401910103","usDate":"2026-12-13","kind":"spread","side":"away","line":4.5,"homeZh":"國王","awayZh":"鵜鶘"}],"others":[],"linesNote":"盤口採國際盤、賠率以 1.75 計","dataAsOf":"2026-12-12"},"reviews":[],"rows":[],"curve":[],"start":"2026-12-14","updated":"2026-12-14T02:41:32.968Z","cal":{"spread":{"sigma":13.25,"k":0.1,"restPts":2.25},"total":{"sigma":17.84,"k":0},"fittedOn":"2022-23 ~ 2025-26 例行賽 4230 場"}};const LIVE=true;
+const pct=x=>(x*100).toFixed(1)+'%',sg=(x,d=2)=>(x>0?'+':'')+Number(x).toFixed(d);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R={win:'中',lose:'沒中',push:'走盤'};
+const md=d=>d.slice(5).replace('-','/');
+const tpeNow=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const st=a=>{const s=a.filter(x=>x.r!=='push'),w=s.filter(x=>x.r==='win').length;return{n:s.length,w,l:s.length-w,hit:s.length?w/s.length:0,avg:s.length?s.reduce((t,x)=>t+x.p,0)/s.length:0,pf:s.reduce((t,x)=>t+(x.r==='win'?x.o-1:-1),0)}};
+const cover=(p,a,h)=>{let d,txt;
+  if(p.kind==='spread'){const m=(p.side==='home'?h-a:a-h),team=p.side==='home'?p.homeZh:p.awayZh,ln=p.side==='home'?p.line:-p.line;d=m+ln;
+   txt=`${team}目前${m>0?'領先 '+m:m<0?'落後 '+(-m):'平手'}，${ln<0?'讓 '+(-ln):'受讓 '+ln} 分 → ${d>0?'暫時過盤，多 '+d+' 分':d<0?'暫時沒過，還差 '+(-d)+' 分':'剛好在盤口線上'}`}
+  else{const t=a+h;d=p.side==='over'?t-p.line:p.line-t;
+   txt=p.side==='over'?`目前總分 ${t}，${t>p.line?'已經過大分 '+p.line:'還差 '+(p.line-t).toFixed(1)+' 分過大分 '+p.line}`:`目前總分 ${t}，${t<p.line?'離小分上限 '+p.line+' 還有 '+(p.line-t).toFixed(1)+' 分空間':'已經超過 '+p.line+'，小分沒中'}`}
+  return{d,txt}};
+const A=st(D.rows);
+document.getElementById('lead').textContent=A.n?`正式戰績 ${A.w} 中 ${A.l} 沒中，命中率 ${pct(A.hit)}，以 1.75 賠率計累積 ${sg(A.pf)} 注。`:'每晚 10 點推薦隔天比賽，打完就結算，所有紀錄公開。';
+// 今日推薦
+const T=D.today;
+if(!T){document.getElementById('todayNote').textContent='還沒有推薦。';}
+else{
+ const when=T.date===tpeNow?'今天':T.date>tpeNow?'明天':md(T.date);
+ const done=T.picks.filter(p=>p.result).length;
+ document.getElementById('todayNote').textContent=`${when}（${md(T.date)}）推薦 ${T.picks.length} 場${done?`，已結算 ${done} 場`:''}。${T.linesNote?T.linesNote+'。':''}勝率接近 50% 的場次期望值為負，請量力而為。`;
+ document.getElementById('picks').innerHTML=T.picks.map((p,i)=>`<div class="card"><div class="pick-head"><div class="game">${i+1}. ${esc(p.game)}</div><div class="mute">台北 ${esc(md(p.date))} ${esc(p.time)}</div></div>
+ <div class="row"><span class="badge">${esc(p.pick)}</span><span class="prob">${pct(p.p)}</span><span class="mute small">可信勝率</span>${p.result?`<span class="res ${p.result}">${R[p.result]}</span><span class="mute">${esc(p.score||'')}</span>`:''}</div>
+ <div class="opts">${p.opts.map(o=>`<div class="opt${o.on?' on':''}">${esc(o.label)}<b>${pct(o.p)}</b></div>`).join('')}</div>
+ <ul class="pts">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+ ${p.kind&&!p.result?`<div class="live">${LIVE?`<div class="livebox" data-live="${i}"></div>`:''}<div class="live-top"><b>${LIVE?'手動試算':'邊看邊算'}</b>${p.espn?`<a class="btn" href="${esc(p.espn)}" target="_blank" rel="noopener">看即時比分</a>`:''}</div>
+ <div class="sc" data-i="${i}"><label>${esc(p.awayZh)} <input type="number" inputmode="numeric" min="0" max="250" data-t="a" aria-label="${esc(p.awayZh)} 目前得分"></label><span class="mute">:</span><label><input type="number" inputmode="numeric" min="0" max="250" data-t="h" aria-label="${esc(p.homeZh)} 目前得分"> ${esc(p.homeZh)}</label></div>
+ <div class="status mute" data-s="${i}">輸入目前比分，看「${esc(p.pick)}」現在有沒有過盤</div></div>`:''}
+ <div class="fair">合理盤：<b>${esc(p.fairLine)}</b>（盤口 ${esc(p.mktLine)}）　合理總分：<b>${esc(p.fairTotal)}</b>（盤口 ${esc(p.mktTotal)}）</div></div>`).join('');
+ const calc=i=>{const p=T.picks[i],box=document.querySelector(`.sc[data-i="${i}"]`),out=document.querySelector(`[data-s="${i}"]`);if(!box||!out)return;
+  const a=parseFloat(box.querySelector('[data-t=a]').value),h=parseFloat(box.querySelector('[data-t=h]').value);
+  if(!Number.isFinite(a)||!Number.isFinite(h)){out.className='status mute';out.textContent=`輸入目前比分，看「${p.pick}」現在有沒有過盤`;return}
+  const c=cover(p,a,h);out.className='status '+(c.d>0?'win':c.d<0?'lose':'');out.textContent=c.txt};
+ for(const box of document.querySelectorAll('.sc'))for(const inp of box.querySelectorAll('input'))inp.addEventListener('input',()=>calc(+box.dataset.i));
+ if(T.others.length){document.getElementById('othersCard').hidden=false;document.getElementById('others').innerHTML=T.others.map(o=>`<div class="orow"><span>${esc(o.game)}</span><span>${esc(o.pick)} ${pct(o.p)}${o.result?`｜<b class="${o.result}">${R[o.result]}</b>`:''}</span></div>`).join('');}
+}
+
+// 即時比分（GitHub Pages 版）
+if(LIVE&&T){
+ const board=document.getElementById('board'),upd=document.getElementById('liveUpd');
+ const byId=new Map();
+ const stTxt=e=>{const t=e.status.type;return t.state==='pre'?'未開賽 '+new Date(e.date).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}):t.state==='post'?'終場'+(/OT/.test(t.shortDetail)?'（延長）':''):t.shortDetail.replace(/(\d)(st|nd|rd|th)/,'第$1節').replace(' - ',' ').replace('Halftime','中場休息').replace('End of','').replace(/OT/,'延長')};
+ const teams=e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway==='home'),a=c.find(x=>x.homeAway==='away');return{h,a}};
+ const tick=async()=>{let live=false;
+  for(const d of T.usDates){try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+d.replace(/-/g,''));const j=await r.json();for(const e of j.events)byId.set(String(e.id),e)}catch(err){upd.textContent='暫時抓不到比分，稍後自動重試'}}
+  const evs=[...byId.values()].filter(e=>T.usDates.some(d=>true));
+  board.innerHTML=evs.map(e=>{const{h,a}=teams(e),s=e.status.type.state;if(s==='in')live=true;const pk=T.picks.find(p=>p.eid===String(e.id));
+   return `<div class="orow"><span>${esc(D.zhMap[a.team.displayName]||a.team.abbreviation)} <b style="color:var(--ink)">${s==='pre'?'':esc(a.score)}</b> : <b style="color:var(--ink)">${s==='pre'?'':esc(h.score)}</b> ${esc(D.zhMap[h.team.displayName]||h.team.abbreviation)}${pk?' <span style="color:var(--gold)">★推薦</span>':''}</span><span class="${s==='in'?'win':''}">${esc(stTxt(e))}</span></div>`}).join('')||'<p class="mute">今天沒有比賽資料</p>';
+  T.picks.forEach((p,i)=>{const el=document.querySelector(`[data-live="${i}"]`),e=byId.get(String(p.eid));if(!el||!e)return;const{h,a}=teams(e),s=e.status.type.state;
+   if(s==='pre'){el.innerHTML=`<div class="mute">${esc(stTxt(e))}，開打後這裡會自動更新比分與過盤狀態</div>`;return}
+   const c=cover(p,+a.score,+h.score);
+   el.innerHTML=`<div class="live-top"><b style="font-size:20px">${esc(p.awayZh)} ${esc(a.score)} : ${esc(h.score)} ${esc(p.homeZh)}</b><span class="${s==='in'?'win':'mute'}">${esc(stTxt(e))}</span></div><div class="status ${c.d>0?'win':c.d<0?'lose':''}">${s==='post'?(c.d>0?'✔ 過盤（待系統結算確認）':c.d<0?'✘ 沒過（待系統結算確認）':'走盤'):''} ${esc(c.txt)}</div>`});
+  upd.textContent='更新於 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+(live?'，比賽進行中每 20 秒自動更新':'');
+  clearTimeout(window._lt);window._lt=setTimeout(tick,live?20000:120000)};
+ tick();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+}
+// 每日檢討
+const rv=document.getElementById('reviews');
+rv.innerHTML=D.reviews.length?D.reviews.map(day=>{const p=day.items.filter(x=>x.picked&&x.result!=='push'),w=p.filter(x=>x.result==='win').length;
+ return `<div class="card day"><h2><span>${esc(md(day.date))} 檢討</span><span class="mute small">推薦 ${w} 中 ${p.length-w} 沒中</span></h2>${day.items.filter(x=>x.picked).map(x=>`<div class="rv"><div class="rv-top"><span><b>${esc(x.game)}</b> <span class="mute">${esc(x.score||'')}</span> ${x.picked?'<span class="small" style="color:var(--gold)">推薦</span>':''}</span><span>${esc(x.label)}（${pct(x.p)}） <span class="res ${x.result}" style="font-size:15px;padding:2px 8px">${R[x.result]}</span></span></div>
+ <div class="mute small" style="margin-top:4px">分差誤差 ${sg(x.eM,1)}、總分誤差 ${sg(x.eT,1)}｜主因：${x.settledOnly?'晚上 10 點完整檢討後顯示':esc(x.main)+(x.mainPts!=null?`（${sg(x.mainPts,1)} 分）`:'')}</div>
+ ${x.parts?`<div class="parts"><div>陣容意外<b>${sg(x.parts.lineupM,1)}</b></div><div>三分手感<b>${sg(x.parts.luckM,1)}</b></div><div>模型評價<b>${sg(x.parts.restM,1)}</b></div><div>節奏（總分）<b>${sg(x.parts.paceT,1)}</b></div></div>`:''}
+ ${x.notes.length?`<div class="mute small" style="margin-top:6px">${x.notes.map(esc).join('；')}</div>`:''}</div>`).join('')}${day.items.filter(x=>!x.picked).length?`<h3 style="margin-top:14px">其他場次</h3>${day.items.filter(x=>!x.picked).map(x=>`<div class="orow"><span>${esc(x.game)} ${esc(x.score||'')}</span><span>${esc(x.label)} <b class="${x.result}">${R[x.result]}</b>｜${x.settledOnly?'待檢討':esc(x.main)}</span></div>`).join('')}`:''}</div>`}).join(''):'<div class="card mute">還沒有檢討紀錄。第一批比賽結算後會出現在這裡。</div>';
+// 戰績
+let cur=0,best=0,worst=0;for(const x of D.rows.filter(x=>x.r!=='push')){cur=x.r==='win'?(cur>0?cur+1:1):(cur<0?cur-1:-1);best=Math.max(best,cur);worst=Math.min(worst,cur)}
+const k=[['戰績',A.n?A.w+' 中 '+A.l+' 沒中':'—',''],['命中率',A.n?pct(A.hit):'—',''],['累積損益',A.n?sg(A.pf)+' 注':'—',A.pf>=0?'win':'lose'],['投報率',A.n?sg(A.pf/A.n*100,1)+'%':'—',A.pf>=0?'win':'lose'],['賽前平均預估',A.n?pct(A.avg):'—',''],['最長連中 / 連槓',A.n?best+' / '+(-worst):'—','']];
+document.getElementById('kpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="${A.n?c:''}">${b}</b></div>`).join('');
+const svg=document.getElementById('chart');
+const draw=()=>{const W=svg.clientWidth||600,H=240,m={l:44,r:12,t:12,b:26},c=D.curve;if(!c.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">還沒有資料</text>`;document.getElementById('chartNote').textContent='';return}
+ const vs=c.map(x=>x.v).concat(0),lo=Math.min(...vs),hi=Math.max(...vs),span=hi-lo||1,x=i=>m.l+(c.length<2?0.5:i/(c.length-1))*(W-m.l-m.r),y=v=>m.t+(hi-v)/span*(H-m.t-m.b);
+ const last=c[c.length-1].v;
+ svg.innerHTML=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a4654" stroke-dasharray="4 4"/><text x="${m.l-6}" y="${y(0)+4}" text-anchor="end">0</text><text x="${m.l-6}" y="${y(hi)+4}" text-anchor="end">${hi.toFixed(1)}</text><text x="${m.l-6}" y="${y(lo)+4}" text-anchor="end">${lo.toFixed(1)}</text><polyline points="${c.map((p,i)=>x(i)+','+y(p.v)).join(' ')}" fill="none" stroke="${last>=0?'#3fb96f':'#ff7b72'}" stroke-width="2.5"/>${c.length<2?`<circle cx="${x(0)}" cy="${y(last)}" r="4" fill="${last>=0?'#3fb96f':'#ff7b72'}"/>`:''}<text x="${m.l}" y="${H-6}">${esc(md(c[0].d))}</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">${esc(md(c[c.length-1].d))}</text>`;
+ document.getElementById('chartNote').textContent=`目前 ${sg(last)} 注（共 ${c.length} 場）`};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const bar=(label,a,ref)=>`<div><span>${esc(label)}</span><span class="bar"><i style="width:${(a.hit*100).toFixed(1)}%"></i>${ref!=null?`<em style="left:${(ref*100).toFixed(1)}%"></em>`:''}</span><span class="mute">${a.n?`${a.w}-${a.l}，${pct(a.hit)}`:'—'}</span></div>`;
+document.getElementById('calib').innerHTML=[[0,.52,'52% 以下'],[.52,.55,'52–55%'],[.55,.58,'55–58%'],[.58,1,'58% 以上']].map(([lo,hi,l])=>{const a=st(D.rows.filter(x=>x.p>=lo&&x.p<hi));return bar('預估 '+l,a,a.n?a.avg:null)}).join('');
+const months=[...new Set(D.rows.map(x=>x.d.slice(0,7)))];
+document.getElementById('split').innerHTML=bar('讓分',st(D.rows.filter(x=>x.k==='讓分')))+bar('大小分',st(D.rows.filter(x=>x.k==='大小分')))+months.map(mo=>bar(mo.replace('-','/')+' 月',st(D.rows.filter(x=>x.d.startsWith(mo))))).join('');
+const tb=document.getElementById('tb');
+const show=f=>{const r=D.rows.filter(x=>f==='all'||x.r===f||x.k===f).slice().reverse();tb.innerHTML=r.map(x=>`<tr><td class="n" data-l="日期">${esc(md(x.d))}</td><td data-l="比賽">${esc(x.g)}</td><td data-l="推薦">${esc(x.pick)}<span class="mute">（${esc(x.k)}）</span></td><td class="n" data-l="賽前勝率">${pct(x.p)}</td><td class="${x.r}" data-l="結果">${R[x.r]}</td></tr>`).join('');document.getElementById('empty').hidden=r.length>0};
+for(const b of document.querySelectorAll('#tabs button'))b.addEventListener('click',()=>{for(const o of document.querySelectorAll('#tabs button'))o.setAttribute('aria-pressed',o===b);show(b.dataset.f)});
+show('all');
+// 分頁
+const views=['today','review','record','method'];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'today';for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.id!==v;for(const a of document.querySelectorAll('#nav a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false');if(v==='record')draw()};
+addEventListener('hashchange',route);route();
+document.getElementById('upd').textContent='最後更新：'+new Date(D.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+'（台北時間）';
+}
+</script></body></html>
